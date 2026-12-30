@@ -1,5 +1,7 @@
 # CoT Pregnancy Overhaul / CoT 真实化怀孕机制大修
 
+[![CI](https://github.com/XLWZ/CoT-PregnancyOverhaul/actions/workflows/ci.yml/badge.svg)](https://github.com/XLWZ/CoT-PregnancyOverhaul/actions/workflows/ci.yml)
+
 **语言 / Language:** [中文](#中文) | [English](#english)
 
 ---
@@ -136,29 +138,37 @@
 ### 文件结构
 
 ```text
-boot.json                  # ModLoader 清单与元数据
-package.json               # 开发期测试依赖与 npm 脚本（不打包进 Mod）
-README.md                  # 说明文档（随 Mod 分发）
-LICENSE                    # MITNC-1.1 许可证（随 Mod 分发）
-scripts/package.py         # 按 boot.json 生成 dist/CoT-PregnancyOverhaul-v<版本>.zip
-src/pregnancy-overhaul.js  # Mod 核心逻辑与作弊调试面板
+.github/workflows/ci.yml     # CI：在 Node 22/24 上运行测试并构建 Mod 压缩包
+.github/workflows/release.yml # CD：校验标签版本、测试、打包并发布 GitHub Release
+boot.json                    # ModLoader 清单与元数据
+package.json                 # 开发期测试依赖与 npm 脚本（不打包进 Mod）
+package-lock.json            # 锁定的开发依赖树（供 CI `npm ci` 使用，不打包进 Mod）
+README.md                    # 说明文档（随 Mod 分发）
+LICENSE                      # MITNC-1.1 许可证（随 Mod 分发）
+scripts/package.py           # 按 boot.json 生成 dist/CoT-PregnancyOverhaul-v<版本>.zip
+src/pregnancy-overhaul.js    # Mod 核心逻辑与作弊调试面板
 style/pregnancy-overhaul.css # 作用域样式（全部选择器使用 .cot-pregov-* 前缀）
-test/                      # 单元测试、蒙特卡洛校准与冒烟测试文档（不打包进 Mod）
+test/                        # 单元测试、蒙特卡洛校准与冒烟测试文档（不打包进 Mod）
 ```
 
 ---
 
-### 开发、测试与调试接口
+### 开发、测试与 CI/CD
 
 #### 本地测试与打包
 
 ```bash
-npm install                  # 安装开发期依赖（jsdom / jquery）
+npm ci                       # 安装开发期依赖（jsdom / jquery）
 npm test                     # 运行单元测试与数学期望 / 蒙特卡洛校准
 npm run package              # 等价于 python3 scripts/package.py，生成 dist/ 压缩包
 ```
 
 静态元数据校验及真实游戏无头浏览器（Chromium CDP）冒烟测试命令见 [test/README.md](test/README.md)。
+
+#### GitHub Actions 工作流
+
+- **CI**（`.github/workflows/ci.yml`）：推送到 `master` / `dev`、提交 Pull Request 或手动触发时，在 Node 22 / 24 上运行全部单元测试，并按 `boot.json` 构建 Mod 压缩包作为构建产物上传。
+- **Release**（`.github/workflows/release.yml`）：推送形如 `v1.0.0` 的标签（或手动触发并指定标签）时，先运行测试并校验标签与 `boot.json` 中的 `version` 一致，再打包并自动创建附带 `CoT-PregnancyOverhaul-v<版本>.zip` 的 GitHub Release。
 
 #### 开发者接口
 
@@ -317,29 +327,37 @@ When cheats and the debug toggle are enabled, a bilingual **Physiology** card is
 ### File Structure
 
 ```text
-boot.json                    # ModLoader manifest and metadata
-package.json                 # Dev test dependencies and npm scripts (not packaged)
-README.md                    # Documentation (included in mod zip)
-LICENSE                      # MITNC-1.1 license (included in mod zip)
-scripts/package.py           # Builds dist/CoT-PregnancyOverhaul-v<version>.zip from boot.json
-src/pregnancy-overhaul.js    # Core simulation logic and cheat debug UI
-style/pregnancy-overhaul.css # Scoped styles (all selectors prefixed with .cot-pregov-*)
-test/                        # Unit tests, Monte Carlo calibration, and smoke-test guide (not packaged)
+.github/workflows/ci.yml      # CI: runs unit tests on Node 22/24 and builds the mod archive
+.github/workflows/release.yml # CD: verifies tag version, tests, packages, and publishes GitHub Release
+boot.json                     # ModLoader manifest and metadata
+package.json                  # Dev test dependencies and npm scripts (not packaged)
+package-lock.json             # Locked dev dependency tree for `npm ci` (not packaged)
+README.md                     # Documentation (included in mod zip)
+LICENSE                       # MITNC-1.1 license (included in mod zip)
+scripts/package.py            # Builds dist/CoT-PregnancyOverhaul-v<version>.zip from boot.json
+src/pregnancy-overhaul.js     # Core simulation logic and cheat debug UI
+style/pregnancy-overhaul.css  # Scoped styles (all selectors prefixed with .cot-pregov-*)
+test/                         # Unit tests, Monte Carlo calibration, and smoke-test guide (not packaged)
 ```
 
 ---
 
-### Development, Testing & Debug API
+### Development, Testing & CI/CD
 
 #### Local Tests & Packaging
 
 ```bash
-npm install                  # Install dev dependencies (jsdom / jquery)
+npm ci                       # Install dev dependencies (jsdom / jquery)
 npm test                     # Run unit tests + analytic / Monte Carlo calibration
 npm run package              # Equivalent to python3 scripts/package.py; outputs dist/ zip
 ```
 
 See [test/README.md](test/README.md) for static manifest validation and headless Chromium (CDP) real-game smoke tests.
+
+#### GitHub Actions Workflows
+
+- **CI** (`.github/workflows/ci.yml`): on pushes to `master` / `dev`, pull requests, or manual dispatch, runs the full unit test suite on Node 22 and 24 and builds the mod archive from `boot.json`, uploading it as a workflow artifact.
+- **Release** (`.github/workflows/release.yml`): when a tag such as `v1.0.0` is pushed (or specified via manual dispatch), runs tests, verifies the tag matches `version` in `boot.json`, builds the archive, and publishes a GitHub Release with `CoT-PregnancyOverhaul-v<version>.zip` attached.
 
 #### Developer API
 
