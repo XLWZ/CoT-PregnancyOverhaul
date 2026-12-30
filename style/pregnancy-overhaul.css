@@ -1,0 +1,58 @@
+/*
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.1
+ * Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+ */
+/* CoT Pregnancy Overhaul — scoped styles (all selectors use .cot-pregov-*) */
+
+.cot-pregov-panel {
+    margin-top: 1em;
+    padding: 0.6em 0.8em;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.035);
+    line-height: 1.55;
+}
+
+.cot-pregov-title {
+    margin-bottom: 0.35em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.cot-pregov-badge {
+    display: inline-block;
+    margin-left: 0.35em;
+    padding: 0 0.4em;
+    border-radius: 4px;
+    background: rgba(132, 196, 240, 0.18);
+    color: rgb(170, 214, 245);
+    font-size: 0.8em;
+    font-weight: 600;
+    vertical-align: 0.15em;
+}
+
+.cot-pregov-row {
+    margin: 0.12em 0;
+}
+
+.cot-pregov-subrow {
+    margin: 0.08em 0 0.08em 1em;
+    padding-left: 0.5em;
+    border-left: 2px solid rgba(132, 196, 240, 0.35);
+    font-size: 0.94em;
+}
+
+.cot-pregov-hint {
+    margin-top: 0.4em;
+    font-size: 0.82em;
+    opacity: 0.72;
+}
+
+.cot-pregov-toggle-row .cot-pregov-hint {
+    display: inline-block;
+    margin-top: 0.2em;
+}
+
+.cot-pregov-toggle {
+    vertical-align: middle;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "CoT Pregnancy Overhaul",
+  "nickName": {
+    "cn": "CoT 真实化怀孕机制大修",
+    "en": "CoT Pregnancy Overhaul"
+  },
+  "version": "1.0.0",
+  "styleFileList": [
+    "style/pregnancy-overhaul.css"
+  ],
+  "scriptFileList": [
+    "src/pregnancy-overhaul.js"
+  ],
+  "tweeFileList": [],
+  "imgFileList": [],
+  "additionFile": [
+    "README.md",
+    "LICENSE"
+  ]
+}
